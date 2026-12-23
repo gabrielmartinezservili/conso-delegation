@@ -3,7 +3,11 @@
 > Personal, unofficial project: not affiliated with Anthropic, OpenAI, Google or OpenRouter.
 > Installation has had little testing outside the original PC. The setup backs up your Claude settings before changing them.
 
-> **macOS and Linux: not tested.** The author only has a Windows PC. The bar has never been seen in the Claude app on macOS or Linux, and nothing has run on a real Mac. Only the setup script was tried, on Ubuntu without the desktop app. Please [report](https://github.com/gabrielmartinezservili/conso-delegation/issues) what works and what does not.
+> **macOS and Linux: not tested in the app.** The author only has a Windows PC.
+> - **macOS:** nothing has run on a real Mac.
+> - **Linux:** only the setup script was tried, on Ubuntu without the desktop app.
+>
+> Please [report](https://github.com/gabrielmartinezservili/conso-delegation/issues) what works and what does not.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/bar-dark.png">
@@ -51,9 +55,9 @@ The Windows setup window:
 
 To change gauges later, run `Setup.cmd` again.
 
-## Install (macOS and Linux, not tested)
+## Install (macOS, not tested)
 
-You need the Claude desktop app, signed in, with the Code tab opened at least once. On Linux, the app is in beta and [supports Ubuntu and Debian](https://code.claude.com/docs/en/desktop-linux).
+Nothing has run on a real Mac yet. You need the Claude desktop app, signed in, with the Code tab opened at least once.
 
 1. Download the zip from the [latest release](https://github.com/gabrielmartinezservili/conso-delegation/releases/latest) and extract it.
 2. Open a terminal in the extracted folder and run:
@@ -65,9 +69,29 @@ You need the Claude desktop app, signed in, with the Code tab opened at least on
 3. Type the numbers of the gauges you want. The setup installs what is missing with the official Codex and Antigravity installers, and opens the sign-in pages in your browser.
 4. Quit the Claude app completely, then open it again.
 
+The OpenRouter key is kept in the macOS Keychain.
+
 To change gauges later, run `bash setup.sh` again.
 
-### Without the setup tool
+## Install (Linux, not tested in the app)
+
+The setup script was tried on Ubuntu, but the bar has never been seen in the app. You need the Claude desktop app, signed in, with the Code tab opened at least once. The app is in beta and [supports Ubuntu and Debian](https://code.claude.com/docs/en/desktop-linux).
+
+1. Download the zip from the [latest release](https://github.com/gabrielmartinezservili/conso-delegation/releases/latest) and extract it.
+2. Open a terminal in the extracted folder and run:
+
+   ```bash
+   bash setup.sh
+   ```
+
+3. Type the numbers of the gauges you want. The setup installs what is missing with the official Codex and Antigravity installers, and opens the sign-in pages in your browser.
+4. Quit the Claude app completely, then open it again.
+
+The OpenRouter key is kept in the desktop keyring. Without a keyring, the setup asks before saving it unencrypted in a file only your account can read.
+
+To change gauges later, run `bash setup.sh` again.
+
+## Install without the setup tool
 
 In Claude Code:
 
@@ -79,11 +103,11 @@ This does not install Codex or Antigravity, and the OpenRouter gauge only works 
 
 ## Good to know
 
-- Made and used on Windows. The macOS and Linux version is not tested.
+- Made and used on Windows. The macOS and Linux versions are not tested in the app.
 - The bar shows in local sessions, not in Claude Projects, which run in the cloud.
 - The Claude quota updates when Claude replies in a local session.
 - The Codex gauge stays empty until your first Codex request.
-- The OpenRouter key is only sent to OpenRouter. It is encrypted by Windows, or kept in the macOS Keychain or the Linux keyring. On Linux without a keyring, the setup asks before saving it unencrypted in a file only your account can read.
+- The OpenRouter key is only sent to OpenRouter. On Windows, it is encrypted by Windows on your PC.
 - Names inside the code are in French.
 
 ## Folders
@@ -93,7 +117,7 @@ This does not install Codex or Antigravity, and the OpenRouter gauge only works 
 | `plugin/` | The plugin |
 | `images/` | The images on this page |
 | `setup.ps1`, `Setup.cmd` | The setup tool for Windows |
-| `setup.sh` | The setup tool for macOS and Linux (not tested) |
+| `setup.sh` | The setup tool shared by macOS and Linux |
 | `.claude-plugin/marketplace.json` | Installation from Claude Code |
 
 ## License
