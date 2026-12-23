@@ -1,5 +1,8 @@
 # conso-delegation
 
+> Projet personnel, non officiel : sans lien avec Anthropic, OpenAI, Google ou OpenRouter.
+> L'installation est encore peu testée hors du PC d'origine. Le configurateur sauvegarde les réglages de Claude avant de les modifier.
+
 Une barre d'une ligne au-dessus du champ de saisie de l'app Claude (onglet Code), qui montre où en sont tes quotas :
 
 - **Claude**
@@ -11,7 +14,7 @@ Chaque jauge a deux cercles : en bleu la limite de 5 heures, en vert la limite d
 
 ## Installer (Windows)
 
-1. Sur cette page : **Code**, puis **Download ZIP**.
+1. Télécharge le zip de la [dernière version](https://github.com/gabrielmartinezservili/conso-delegation/releases/latest).
 2. Extrais tout le dossier.
 3. Double-clique sur `Configurer.cmd`.
 4. Coche les jauges voulues. Le configurateur installe ce qui manque avec winget et ouvre les connexions dans le navigateur.
@@ -21,7 +24,7 @@ Pour changer de jauges plus tard, relance `Configurer.cmd`.
 
 ### Sans le configurateur
 
-Dans Claude Code, avec un accès GitHub déjà configuré sur le PC :
+Dans Claude Code :
 
 ```
 /plugin install conso-delegation --marketplace gabrielmartinezservili/conso-delegation
@@ -44,3 +47,7 @@ Cette méthode n'installe ni Codex ni Antigravity, et la jauge OpenRouter ne mar
 | `plugin/` | Le plugin |
 | `configurer.ps1`, `Configurer.cmd` | Le configurateur |
 | `.claude-plugin/marketplace.json` | L'installation depuis Claude Code |
+
+## Licence
+
+[MIT](LICENSE)
