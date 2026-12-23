@@ -1,0 +1,24 @@
+﻿BARRE DE QUOTAS POUR L'APP CLAUDE (version 0.17.0, Windows)
+
+Installation
+1. Extrais tout le zip dans un dossier.
+2. Double-clique sur Configurer.cmd.
+   Si Windows affiche un avertissement : "Informations complémentaires", puis "Exécuter quand même".
+3. Coche les jauges à afficher, puis clique sur Installer.
+   Ce qui manque est installé par winget :
+   - Codex (OpenAI.Codex)
+   - Antigravity (Google.AntigravityCLI)
+   Pour OpenRouter, colle une clé API (openrouter.ai/settings/keys).
+4. Connecte-toi dans le navigateur si on te le demande. Le configurateur ne voit pas tes mots de passe.
+5. Quitte complètement l'app Claude (aussi près de l'horloge), puis rouvre-la.
+
+Il faut l'app Claude desktop, connectée, avec l'onglet Code ouvert au moins une fois.
+
+OpenRouter : la clé est chiffrée par Windows dans .claude\conso-openrouter.cle.
+Elle ne sert qu'à lire ton solde et tes dépenses, et n'est envoyée qu'à OpenRouter.
+Crée de préférence une clé réservée à cette barre, avec un petit plafond de dépense.
+
+Changer de jauges : relance Configurer.cmd.
+Mise à jour : lance le Configurer.cmd d'un zip plus récent.
+Désinstallation : dans .claude\settings.json, passe "conso-delegation@mods-perso" à false,
+puis supprime .claude\mods-perso\conso-delegation et .claude\conso-openrouter.cle. Codex et Antigravity restent installés.

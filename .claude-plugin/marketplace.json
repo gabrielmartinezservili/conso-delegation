@@ -1,0 +1,12 @@
+{
+  "name": "conso-delegation",
+  "description": "Barre de quotas Claude, Codex, Antigravity et OpenRouter",
+  "owner": { "name": "conso-delegation" },
+  "plugins": [
+    {
+      "name": "conso-delegation",
+      "source": "./plugin",
+      "description": "Une barre de quotas au-dessus du champ de saisie de l'app Claude"
+    }
+  ]
+}
