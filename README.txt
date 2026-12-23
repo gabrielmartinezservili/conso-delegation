@@ -1,4 +1,4 @@
-﻿QUOTA BAR FOR THE CLAUDE APP (version 0.19.0)
+﻿QUOTA BAR FOR THE CLAUDE APP (version 0.19.1)
 
 MACOS AND LINUX: NOT TESTED
 The author only has a Windows PC. The bar has never been seen in the Claude app

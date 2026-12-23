@@ -13,8 +13,15 @@ function Set-Champ($objet, $nom, $valeur) {
   if ($objet.PSObject.Properties[$nom]) { $objet.$nom = $valeur }
   else { $objet | Add-Member -NotePropertyName $nom -NotePropertyValue $valeur }
 }
+# Windows keeps what the Claude app installs in the app's own folder, which other programs see at another path.
 function Find-Commande($nom, [string[]]$places) {
-  foreach ($p in $places) { if (Test-Path $p) { return $p } }
+  $local = "$env:LOCALAPPDATA\"
+  foreach ($p in $places) {
+    if (Test-Path $p) { return $p }
+    if (-not $p.StartsWith($local)) { continue }
+    $range = Get-Item "${local}Packages\Claude_*\LocalCache\Local\$($p.Substring($local.Length))" -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($range) { return $range.FullName }
+  }
   $c = Get-Command $nom -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
   if ($c) { return $c.Source }
 }
