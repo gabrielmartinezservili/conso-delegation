@@ -1,53 +1,54 @@
 # conso-delegation
 
-> Projet personnel, non officiel : sans lien avec Anthropic, OpenAI, Google ou OpenRouter.
-> L'installation est encore peu testée hors du PC d'origine. Le configurateur sauvegarde les réglages de Claude avant de les modifier.
+> Personal, unofficial project: not affiliated with Anthropic, OpenAI, Google or OpenRouter.
+> Installation has had little testing outside the original PC. The setup backs up your Claude settings before changing them.
 
-Une barre d'une ligne au-dessus du champ de saisie de l'app Claude (onglet Code), qui montre où en sont tes quotas :
+A one-line bar above the prompt in the Claude desktop app (Code tab) that shows where your quotas stand:
 
 - **Claude**
 - **Codex** (ChatGPT)
-- **Gemini** et **Claude/GPT** (Antigravity)
-- **OpenRouter** (crédits restants)
+- **Gemini** and **Claude/GPT** (Antigravity)
+- **OpenRouter** (credits left)
 
-Chaque jauge a deux cercles : en bleu la limite de 5 heures, en vert la limite de la semaine. Un clic ouvre le détail : pourcentages, heures de réinitialisation et modèles disponibles. Les couleurs suivent le thème clair ou sombre.
+Each quota gauge has two rings: blue for the 5-hour limit, green for the weekly limit. For OpenRouter, blue is the credits spent and green is the key's spending limit. Click a gauge for details: percentages, reset times and available models. Colors follow the light or dark theme.
 
-## Installer (Windows)
+## Install (Windows)
 
-1. Télécharge le zip de la [dernière version](https://github.com/gabrielmartinezservili/conso-delegation/releases/latest).
-2. Extrais tout le dossier.
-3. Double-clique sur `Configurer.cmd`.
-4. Coche les jauges voulues. Le configurateur installe ce qui manque avec winget et ouvre les connexions dans le navigateur.
-5. Redémarre l'app Claude.
+1. Download the zip from the [latest release](https://github.com/gabrielmartinezservili/conso-delegation/releases/latest).
+2. Extract the whole folder.
+3. Double-click `Setup.cmd`.
+4. Check the gauges you want. The setup installs what is missing with winget and opens the sign-in pages in your browser.
+5. Restart the Claude app.
 
-Pour changer de jauges plus tard, relance `Configurer.cmd`.
+To change gauges later, run `Setup.cmd` again.
 
-### Sans le configurateur
+### Without the setup tool
 
-Dans Claude Code :
+In Claude Code:
 
 ```
 /plugin install conso-delegation --marketplace gabrielmartinezservili/conso-delegation
 ```
 
-Cette méthode n'installe ni Codex ni Antigravity, et la jauge OpenRouter ne marche qu'avec le configurateur. Choisis une seule des deux méthodes, sinon la barre s'affiche deux fois.
+This does not install Codex or Antigravity, and the OpenRouter gauge only works with the setup tool. Use only one of the two methods, otherwise the bar shows up twice.
 
-## Bon à savoir
+## Good to know
 
-- Windows seulement.
-- La barre s'affiche dans les sessions locales, pas dans les projets Claude, qui tournent dans le cloud.
-- Le quota Claude avance quand Claude répond dans une session locale.
-- La jauge Codex reste vide jusqu'au premier appel à Codex.
-- La clé OpenRouter est chiffrée par Windows sur ton PC et n'est envoyée qu'à OpenRouter.
+- Windows only.
+- The bar shows in local sessions, not in Claude Projects, which run in the cloud.
+- The Claude quota updates when Claude replies in a local session.
+- The Codex gauge stays empty until your first Codex request.
+- The OpenRouter key is encrypted by Windows on your PC and only sent to OpenRouter.
+- Names inside the code are in French.
 
-## Dossiers
+## Folders
 
-| Chemin | Rôle |
+| Path | Purpose |
 | --- | --- |
-| `plugin/` | Le plugin |
-| `configurer.ps1`, `Configurer.cmd` | Le configurateur |
-| `.claude-plugin/marketplace.json` | L'installation depuis Claude Code |
+| `plugin/` | The plugin |
+| `setup.ps1`, `Setup.cmd` | The setup tool |
+| `.claude-plugin/marketplace.json` | Installation from Claude Code |
 
-## Licence
+## License
 
 [MIT](LICENSE)

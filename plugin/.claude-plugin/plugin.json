@@ -1,1 +1,1 @@
-{ "name": "conso-delegation", "version": "0.17.0", "description": "Barre de quotas Claude, Codex et Antigravity au-dessus du champ de saisie", "types": "./types/index.d.ts" }
+{ "name": "conso-delegation", "version": "0.18.0", "description": "Claude, Codex, Antigravity and OpenRouter quota bar above the prompt", "types": "./types/index.d.ts" }

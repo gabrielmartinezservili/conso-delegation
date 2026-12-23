@@ -1,4 +1,4 @@
-﻿# Lit la clé OpenRouter chiffrée par Windows et n'affiche que des chiffres, jamais la clé.
+﻿# Reads the OpenRouter key encrypted by Windows and only prints numbers, never the key.
 param([string]$Base = 'https://openrouter.ai/api/v1')
 $ErrorActionPreference = 'Stop'
 function Write-Fin($objet) { [Console]::Out.Write(($objet | ConvertTo-Json -Compress)); exit 0 }
@@ -22,7 +22,7 @@ $r = @{
   limite = $k.limit; reste = $k.limit_remaining; periode = $k.limit_reset
   jour = $k.usage_daily; semaine = $k.usage_weekly; mois = $k.usage_monthly
 }
-# Le solde est refusé à certaines clés d'organisation : le reste suffit alors.
+# Some organization keys cannot read the balance: the rest is enough then.
 try {
   $c = Read-Api 'credits'
   $r.achete = $c.total_credits; $r.depense = $c.total_usage

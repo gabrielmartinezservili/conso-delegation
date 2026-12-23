@@ -4,7 +4,7 @@ export type Jauges = { claude?: Jauge; codex?: Jauge; gemini?: Jauge; tiers?: Ja
 
 export type Cle = keyof Jauges | 'openrouter'
 
-// OpenRouter se paie en crédits, en dollars : pas de fenêtre de 5 heures ni de semaine.
+// OpenRouter is paid in credits, in dollars: no 5-hour or weekly window.
 export type Credits = {
   erreur?: string
   achete?: number | null
