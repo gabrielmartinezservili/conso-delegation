@@ -14,7 +14,12 @@ const modeles = atom({ plugin: 'conso-delegation', key: 'modeles' } as const, {}
   shape: 'modeles-2',
 })
 
-// The user folder, read every time so the plugin works on any Windows PC.
+// Only Windows sets USERPROFILE.
+async function estWindows($: any): Promise<boolean> {
+  return Boolean(await $.env.get('USERPROFILE'))
+}
+
+// The user folder, read every time so the plugin works on any computer.
 async function maison($: any): Promise<string> {
   const dossier = ((await $.env.get('USERPROFILE')) ?? (await $.env.get('HOME')) ?? '') as string
   return dossier.replace(/\\/g, '/')
@@ -82,10 +87,14 @@ const THEMES =
 const BLEU = '#378ADD'
 const VERT = '#1D9E75'
 
-// The Antigravity tool: in its usual places (Google installer, winget), otherwise from the PATH.
+// The Antigravity tool: in its usual places (Google installer, winget, Homebrew), otherwise from the PATH.
+// On macOS, an app opened from the Dock may not have the terminal's PATH.
 async function lancerAgy($: any, args: string[]): Promise<string | undefined> {
-  const local = `${await maison($)}/AppData/Local`
-  for (const exe of [`${local}/agy/bin/agy.exe`, `${local}/Microsoft/WinGet/Links/agy.exe`, 'agy']) {
+  const dossier = await maison($)
+  const places = (await estWindows($))
+    ? [`${dossier}/AppData/Local/agy/bin/agy.exe`, `${dossier}/AppData/Local/Microsoft/WinGet/Links/agy.exe`]
+    : [`${dossier}/.local/bin/agy`, '/opt/homebrew/bin/agy', '/usr/local/bin/agy']
+  for (const exe of [...places, 'agy']) {
     try {
       const r = await $.process.run([exe, ...args], { timeoutMs: 30000 })
       if (r.exitCode === 0) return r.stdout as string
@@ -205,6 +214,13 @@ for (const [lettres, l] of Object.entries({ "·:,": 0.22, "'": 0.23, "/": 0.39, 
   for (const c of lettres) LARGEURS[c] = l
 }
 
+// macOS and Linux have no Segoe UI: their font is wider or narrower than this table.
+// There, each text gets a little more room and is fitted to it, so nothing is cut off.
+const police = { estSegoe: true }
+const ajuster = (largeur: number) => (police.estSegoe ? largeur : largeur * 1.06)
+const calage = (largeur: number) =>
+  police.estSegoe ? '' : ` textLength="${largeur.toFixed(1)}" lengthAdjust="spacingAndGlyphs"`
+
 // The app has no text below its `caption` size, so labels are drawn, at 11 px.
 const CORPS = 11
 const HAUT_ETIQUETTE = 20
@@ -212,12 +228,13 @@ const MARGE_ETIQUETTE = 10
 function etiquette(nom: string): { source: string; largeur: number } {
   let texte = 0
   for (const c of nom) texte += (LARGEURS[c] ?? 0.6) * CORPS
+  texte = ajuster(texte)
   const l = Math.ceil(texte) + 2 * MARGE_ETIQUETTE
   const propre = nom.replace(/&/g, '&amp;').replace(/</g, '&lt;')
   const source =
     `<svg xmlns="http://www.w3.org/2000/svg" width="${l}" height="${HAUT_ETIQUETTE}" viewBox="0 0 ${l} ${HAUT_ETIQUETTE}">${THEMES}` +
     `<rect x="0.5" y="0.5" width="${l - 1}" height="${HAUT_ETIQUETTE - 1}" rx="${(HAUT_ETIQUETTE - 1) / 2}" fill="none" class="bord"/>` +
-    `<text x="${l / 2}" y="${HAUT_ETIQUETTE / 2 + 4}" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="${CORPS}" class="clair">${propre}</text></svg>`
+    `<text x="${l / 2}" y="${HAUT_ETIQUETTE / 2 + 4}" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="${CORPS}"${calage(texte)} class="clair">${propre}</text></svg>`
   return { source, largeur: l }
 }
 
@@ -229,10 +246,11 @@ type Style = { couleur: string; estGras?: boolean; aDroite?: boolean }
 function ligneTexte(texte: string, style: Style): { source: string; largeur: number } {
   let l = 0
   for (const c of texte) l += (LARGEURS[c] ?? 0.6) * CORPS
-  const largeur = Math.ceil(l * (style.estGras ? 1.035 : 1)) + 2
+  l = ajuster(l * (style.estGras ? 1.035 : 1))
+  const largeur = Math.ceil(l) + 2
   const source =
     `<svg xmlns="http://www.w3.org/2000/svg" width="${largeur}" height="${HAUT_TEXTE}" viewBox="0 0 ${largeur} ${HAUT_TEXTE}">${THEMES}` +
-    `<text x="${style.aDroite ? largeur : 0}" y="11.5" text-anchor="${style.aDroite ? 'end' : 'start'}" font-family="Segoe UI, system-ui, sans-serif" font-size="${CORPS}" font-weight="${style.estGras ? 600 : 400}" class="${style.couleur}">${texte}</text></svg>`
+    `<text x="${style.aDroite ? largeur : 0}" y="11.5" text-anchor="${style.aDroite ? 'end' : 'start'}" font-family="Segoe UI, system-ui, sans-serif" font-size="${CORPS}" font-weight="${style.estGras ? 600 : 400}"${calage(l)} class="${style.couleur}">${texte}</text></svg>`
   return { source, largeur }
 }
 
@@ -327,11 +345,11 @@ async function majModeles($: any) {
 async function majCredits($: any) {
   if (!(await lireChoix($)).includes('openrouter')) return
   try {
-    const script = `${await maison($)}/.claude/mods-perso/conso-delegation/outils/openrouter.ps1`
-    const r = await $.process.run(
-      ['powershell', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', script],
-      { timeoutMs: 45000 },
-    )
+    const claude = `${await maison($)}/.claude`
+    const commande = (await estWindows($))
+      ? ['powershell', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', `${claude}/mods-perso/conso-delegation/outils/openrouter.ps1`]
+      : ['/bin/bash', `${claude}/conso-delegation/plugin/outils/openrouter.sh`]
+    const r = await $.process.run(commande, { timeoutMs: 45000 })
     if (r.exitCode !== 0) return
     const lu = JSON.parse(r.stdout) as Credits
     // Network down: keep the last numbers.
@@ -399,6 +417,7 @@ export const register: Register = on => {
   let aMesure = false
 
   on('session.start', async ($, e, next) => {
+    police.estSegoe = await estWindows($)
     // Closes the old side panel if it is still open.
     void $.ui.close({ id: 'conso-delegation' })
     void majChoix($)
