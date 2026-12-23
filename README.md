@@ -5,6 +5,11 @@
 
 > **macOS and Linux: not tested.** The author only has a Windows PC. The bar has never been seen in the Claude app on macOS or Linux, and nothing has run on a real Mac. Only the setup script was tried, on Ubuntu without the desktop app. Please [report](https://github.com/gabrielmartinezservili/conso-delegation/issues) what works and what does not.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/bar-dark.png">
+  <img src="images/bar-light.png" width="720" alt="The bar: Claude, Codex, Gemini and Claude/GPT gauges, each with its 5-hour and weekly percentages">
+</picture>
+
 A one-line bar above the prompt in the Claude desktop app (Code tab) that shows where your quotas stand:
 
 - **Claude**
@@ -13,6 +18,28 @@ A one-line bar above the prompt in the Claude desktop app (Code tab) that shows 
 - **OpenRouter** (credits left)
 
 Each quota gauge has two rings: blue for the 5-hour limit, green for the weekly limit. For OpenRouter, blue is the credits spent and green is the key's spending limit. Click a gauge for details: percentages, reset times and available models. Colors follow the light or dark theme.
+
+## Screenshots
+
+Click a gauge to open its details:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/panel-dark.png">
+  <img src="images/panel-light.png" width="720" alt="Codex details: 5-hour and weekly limits with their reset times, and the available models">
+</picture>
+
+OpenRouter shows credits instead of time limits:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/openrouter-dark.png">
+  <img src="images/openrouter-light.png" width="720" alt="OpenRouter details: credits left, key limit and spending this month">
+</picture>
+
+The bar images are drawn from the plugin's own code with sample values, so the app may look slightly different.
+
+The Windows setup window:
+
+<img src="images/setup.png" width="496" alt="Setup window: a check box for each gauge, with its status">
 
 ## Install (Windows)
 
@@ -64,6 +91,7 @@ This does not install Codex or Antigravity, and the OpenRouter gauge only works 
 | Path | Purpose |
 | --- | --- |
 | `plugin/` | The plugin |
+| `images/` | The images on this page |
 | `setup.ps1`, `Setup.cmd` | The setup tool for Windows |
 | `setup.sh` | The setup tool for macOS and Linux (not tested) |
 | `.claude-plugin/marketplace.json` | Installation from Claude Code |

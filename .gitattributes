@@ -3,3 +3,5 @@
 *.ps1 -text
 *.cmd -text
 README.txt -text
+*.png binary
+images export-ignore
